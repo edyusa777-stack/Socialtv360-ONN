@@ -11,7 +11,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "app.opentv"
+        applicationId = "com.socialtv360.player"
         minSdk = 23
         targetSdk = 36
         versionCode = 30
