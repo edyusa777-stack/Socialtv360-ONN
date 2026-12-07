@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">OpenTV</string>
+    <string name="app_name">socialtv360</string>
 
     <!-- ============================ Common / reused ============================ -->
     <string name="common_done">Done</string>
@@ -20,7 +20,7 @@
     <string name="dl_status_failed">Failed: %1$s</string>
     <string name="dl_channel_name">Downloads</string>
     <string name="dl_channel_desc">Shows progress while a movie or show downloads.</string>
-    <string name="dl_notification_title">OpenTV — downloading</string>
+    <string name="dl_notification_title">socialtv360 — downloading</string>
     <string name="vod_download">Download</string>
     <string name="vod_downloading_pct">Downloading %1$d%%</string>
     <string name="vod_download_queued">Queued…</string>
@@ -73,7 +73,7 @@
     <string name="common_stop">Stop</string>
     <string name="common_delete">Delete</string>
     <string name="common_selected">Selected</string>
-    <string name="exit_title">Leave OpenTV?</string>
+    <string name="exit_title">Leave socialtv360?</string>
     <string name="exit_body">You\'ll go back to your TV\'s home screen.</string>
     <string name="exit_confirm">Leave</string>
     <string name="exit_cancel">Stay</string>
@@ -123,7 +123,7 @@
     <string name="guide_open_external">Open in external player</string>
     <string name="guide_play_channel_with">Play channel with</string>
     <string name="guide_no_external_player">No external player installed</string>
-    <string name="guide_watch_in_app">Watch in OpenTV</string>
+    <string name="guide_watch_in_app">Watch in socialtv360</string>
     <string name="guide_add_favourite">Add to favourites</string>
     <string name="guide_remove_favourite">Remove from favourites</string>
     <string name="guide_favourite_added">Added “%1$s” to favourites</string>
