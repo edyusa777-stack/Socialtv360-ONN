@@ -35,6 +35,7 @@ import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
 import app.opentv.core.AppSettings
 import app.opentv.core.BufferPreset
 import app.opentv.core.DecoderPreference
+import io.github.anilbeesetti.nextlib.media3ext.ffdecoder.NextRenderersFactory
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -264,19 +265,18 @@ class PlayerController(
         if (preview || dvr || liveRecording) BufferPreset.DEFAULT else bufferPreset
 
     /**
-     * The renderers factory, and with it the decoder choice.
-     *
-     * Only built when the user asked for the software decoder: the default factory is
-     * ExoPlayer's, and a custom one has to be told to keep the decoder fallback on so a
-     * codec that refuses to start is not the end of the road.
+     * The renderers factory with FFmpeg extension support so AC3, EAC3, DTS and MP2 audio
+     * tracks decode automatically in software on every device.
      */
-    private val renderersFactory: DefaultRenderersFactory? =
-        if (decoderPreference == DecoderPreference.SOFTWARE_FIRST) {
-            DefaultRenderersFactory(context)
-                .setMediaCodecSelector(SoftwareFirstCodecSelector())
-                .setEnableDecoderFallback(true)
-        } else {
-            null
+    private val renderersFactory: DefaultRenderersFactory =
+        NextRenderersFactory(context).apply {
+            setEnableDecoderFallback(true)
+            if (decoderPreference == DecoderPreference.SOFTWARE_FIRST) {
+                setMediaCodecSelector(SoftwareFirstCodecSelector())
+                setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER)
+            } else {
+                setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
+            }
         }
 
     val player: ExoPlayer = ExoPlayer.Builder(context)
@@ -289,7 +289,7 @@ class PlayerController(
         )
         .setTrackSelector(trackSelector)
         .setLivePlaybackSpeedControl(livePlaybackSpeedControl)
-        .apply { renderersFactory?.let { setRenderersFactory(it) } }
+        .setRenderersFactory(renderersFactory)
         .setLoadControl(
             DefaultLoadControl.Builder()
                 .setBufferDurationsMs(
