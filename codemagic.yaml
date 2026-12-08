@@ -9,12 +9,14 @@ workflows:
           # 1. Cambiar OpenTV a SocialTV360 en toda la carpeta app (incluyendo build.gradle.kts)
           find app -type f \( -name "*.xml" -o -name "*.kt" -o -name "*.kts" \) -exec perl -pi -e 's/OpenTV/SocialTV360/g; s/Open TV/SocialTV360/g' {} +
 
-          # 2. Traducir los textos de bienvenida que quedaban en ingles
+          # 2. Traducir textos de bienvenida y actualizar WhatsApp + enlace socialtv360.online
           find app/src/main -type f \( -name "*.xml" -o -name "*.kt" \) -exec perl -pi -e '
             s/How will you use SocialTV360\?/¿Cómo vas a usar SocialTV360?/g;
             s/TV — remote control/TV — Control remoto/g;
             s/Phone \/ tablet — touch/Celular \/ Tablet — Táctil/g;
             s/A television is driven by a remote, a phone by a finger\. Pick the one that fits, and you can change it later in Settings\./Elige el modo según tu pantalla. Puedes cambiarlo después en Ajustes./g;
+            s/Contáctanos por WhatsApp o visita mysocialtv360\.base44\.app/Contáctanos por WhatsApp al +51 901 780 096 o visita socialtv360.online/g;
+            s/mysocialtv360\.base44\.app/socialtv360.online/g;
           ' {} +
 
           # 3. Poner tu icelauncher.png y banner.png
@@ -22,7 +24,7 @@ workflows:
           find app/src/main/res -type f \( -name "ic_launcher*.png" -o -name "ic_launcher*.webp" \) -exec cp icelauncher.png {} \;
           find app/src/main/res -type f \( -name "*banner*.png" -o -name "*banner*.webp" \) -exec cp banner.png {} \;
 
-          # 4. Cambiar colores (azules y grises/lavandas de Material3) a Rojo (#E50914), Negro (#0A0A0A) y Blanco (#FFFFFF)
+          # 4. Cambiar colores a Rojo (#E50914), Negro (#0A0A0A) y Blanco (#FFFFFF)
           find app/src/main -type f \( -name "*.xml" -o -name "*.kt" \) -exec perl -pi -e '
             s/#38BDF8/#E50914/gi; s/#0EA5E9/#E50914/gi; s/#0284C7/#B80710/gi;
             s/#60A5FA/#E50914/gi; s/#3B82F6/#E50914/gi; s/#2563EB/#B80710/gi;
