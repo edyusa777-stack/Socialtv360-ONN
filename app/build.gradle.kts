@@ -158,6 +158,7 @@ dependencies {
     implementation(libs.media3.ui)
     implementation(libs.media3.session)
     implementation(libs.media3.datasource.okhttp)
+    implementation("io.github.anilbeesetti:nextlib-media3ext:1.11.1-0.19.0")
 
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
