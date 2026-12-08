@@ -6,18 +6,31 @@ workflows:
     scripts:
       - name: Rebranding Automatico SocialTV360
         script: |
-          # 1. Cambiar textos de OpenTV a SocialTV360 (nombre de app, bienvenida y menus)
-          find app/src/main -type f \( -name "*.xml" -o -name "*.kt" \) -exec perl -pi -e 's/OpenTV/SocialTV360/g; s/Open TV/SocialTV360/g' {} +
+          # 1. Cambiar OpenTV a SocialTV360 en toda la carpeta app (incluyendo build.gradle.kts)
+          find app -type f \( -name "*.xml" -o -name "*.kt" -o -name "*.kts" \) -exec perl -pi -e 's/OpenTV/SocialTV360/g; s/Open TV/SocialTV360/g' {} +
 
-          # 2. Poner tu icelauncher.png como icono principal de la app
+          # 2. Traducir los textos de bienvenida que quedaban en ingles
+          find app/src/main -type f \( -name "*.xml" -o -name "*.kt" \) -exec perl -pi -e '
+            s/How will you use SocialTV360\?/¿Cómo vas a usar SocialTV360?/g;
+            s/TV — remote control/TV — Control remoto/g;
+            s/Phone \/ tablet — touch/Celular \/ Tablet — Táctil/g;
+            s/A television is driven by a remote, a phone by a finger\. Pick the one that fits, and you can change it later in Settings\./Elige el modo según tu pantalla. Puedes cambiarlo después en Ajustes./g;
+          ' {} +
+
+          # 3. Poner tu icelauncher.png y banner.png
           rm -f app/src/main/res/mipmap-anydpi-v26/ic_launcher*.xml
           find app/src/main/res -type f \( -name "ic_launcher*.png" -o -name "ic_launcher*.webp" \) -exec cp icelauncher.png {} \;
-
-          # 3. Poner tu banner.png como banner horizontal de Android TV / Fire TV
           find app/src/main/res -type f \( -name "*banner*.png" -o -name "*banner*.webp" \) -exec cp banner.png {} \;
 
-          # 4. Cambiar paleta de colores a Negro (#0A0A0A), Rojo (#E50914) y Blanco (#FFFFFF)
-          find app/src/main -type f \( -name "*.xml" -o -name "*.kt" \) -exec perl -pi -e 's/#38BDF8/#E50914/gi; s/#0EA5E9/#E50914/gi; s/#0284C7/#B80710/gi; s/#60A5FA/#E50914/gi; s/#3B82F6/#E50914/gi; s/#2563EB/#B80710/gi; s/#0F172A/#0A0A0A/gi; s/#1E293B/#141414/gi; s/#111827/#0A0A0A/gi' {} +
+          # 4. Cambiar colores (azules y grises/lavandas de Material3) a Rojo (#E50914), Negro (#0A0A0A) y Blanco (#FFFFFF)
+          find app/src/main -type f \( -name "*.xml" -o -name "*.kt" \) -exec perl -pi -e '
+            s/#38BDF8/#E50914/gi; s/#0EA5E9/#E50914/gi; s/#0284C7/#B80710/gi;
+            s/#60A5FA/#E50914/gi; s/#3B82F6/#E50914/gi; s/#2563EB/#B80710/gi;
+            s/#D0BCFF/#E50914/gi; s/#6650A4/#E50914/gi; s/#4F378B/#B80710/gi;
+            s/#CCC2DC/#FFFFFF/gi; s/#4A4458/#262626/gi; s/#332D41/#1F1F1F/gi;
+            s/#0F172A/#0A0A0A/gi; s/#1E293B/#141414/gi; s/#111827/#0A0A0A/gi;
+            s/#141218/#0A0A0A/gi; s/#1D1B20/#141414/gi; s/#211F26/#1A1A1A/gi;
+          ' {} +
 
       - name: Make gradlew executable
         script: chmod +x gradlew
